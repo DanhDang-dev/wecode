@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <algorithm>
 using namespace std;
@@ -5,22 +6,27 @@ using namespace std;
 struct Truck{
     long long weight;
     int index;
+};
+
+bool cmp(Truck a, Truck b){
+    return a.weight > b.weight;
 }
 
 int main()
 {
     int n, m;
-    cin >> n >> m;  
+    cin >> n >> m;
 
     long long order[n];
-    long long truck[m];
+    Truck truck[m];
 
     for(int i = 0; i < n; i++){
         cin >> order[i];
     }
 
     for(int i = 0; i < m; i++){
-        cin >> truck[i];    
+        cin >> truck[i].weight;
+        truck[i].index = i + 1;
     }
 
     long long sumOrder = 0;
@@ -31,37 +37,33 @@ int main()
     }
 
     for(int i = 0; i < m; i++){
-        sumTruck += truck[i];
+        sumTruck += truck[i].weight;
     }
 
     if(sumOrder > sumTruck){
         cout << "-1";
     }
-    else if(sumOrder == sumTruck){
-        cout << m << '\n';
-
-        for(int i = 0; i < m; i++){
-            cout << truck[i] << ' ';
-        }
-    }
     else{
         long long a = 0;
 
-        sort(truck, truck + m, greater<long long>());
+        sort(truck, truck + m, cmp);
+
+        int k = 0;
 
         for(int i = 0; i < m; i++){
 
-            a += truck[i];
+            a += truck[i].weight;
 
             if(a >= sumOrder){
-                cout << i + 1 << '\n';
-
-                for(int j = 0; j <= i; j++){
-                    cout << truck[j] << ' ';
-                }
-
+                k = i + 1;
                 break;
             }
+        }
+
+        cout << k << '\n';
+
+        for(int i = 0; i < k; i++){
+            cout << truck[i].index << ' ';
         }
     }
 
